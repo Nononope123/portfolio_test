@@ -93,7 +93,7 @@ export function ContactSection() {
                 </div>
                 <div>
                   <div className="font-semibold">Email</div>
-                  <div className="text-muted-foreground">aureliamendame1@gmail.com</div>
+                  <div className="text-muted-foreground">mvedorisca@gmail.com</div>
                 </div>
               </div>
 
