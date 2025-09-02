@@ -1,0 +1,225 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated to red, black, violet theme with light mode */
+  --background: oklch(0.98 0 0); /* White background */
+  --foreground: oklch(0.15 0 0); /* Dark text for contrast */
+  --card: oklch(0.95 0 0); /* Light gray card background */
+  --card-foreground: oklch(0.15 0 0); /* Dark card text */
+  --popover: oklch(0.95 0 0);
+  --popover-foreground: oklch(0.15 0 0);
+  --primary: oklch(0.6 0.25 25); /* Red primary color */
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.92 0 0); /* Light secondary */
+  --secondary-foreground: oklch(0.2 0 0);
+  --muted: oklch(0.9 0 0);
+  --muted-foreground: oklch(0.45 0 0);
+  --accent: oklch(0.65 0.15 320); /* Violet accent */
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.85 0 0);
+  --input: oklch(0.85 0 0);
+  --ring: oklch(0.6 0.25 25 / 0.3); /* Red ring */
+  --chart-1: oklch(0.6 0.25 25); /* Red chart color */
+  --chart-2: oklch(0.65 0.15 320); /* Violet */
+  --chart-3: oklch(0.15 0 0); /* Black */
+  --chart-4: oklch(0.75 0.18 180); /* Cyan */
+  --chart-5: oklch(0.65 0.25 300); /* Magenta */
+  --radius: 0.5rem;
+  --sidebar: oklch(0.95 0 0);
+  --sidebar-foreground: oklch(0.15 0 0);
+  --sidebar-primary: oklch(0.6 0.25 25);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --sidebar-accent: oklch(0.9 0 0);
+  --sidebar-accent-foreground: oklch(0.2 0 0);
+  --sidebar-border: oklch(0.85 0 0);
+  --sidebar-ring: oklch(0.6 0.25 25 / 0.3);
+}
+
+.dark {
+  /* Updated dark mode to use violet as primary instead of red */
+  --background: oklch(0.03 0 0); /* Black background */
+  --foreground: oklch(0.98 0 0); /* White text */
+  --card: oklch(0.06 0 0);
+  --card-foreground: oklch(0.95 0 0);
+  --popover: oklch(0.06 0 0);
+  --popover-foreground: oklch(0.95 0 0);
+  --primary: oklch(0.7 0.15 320); /* Violet primary for dark mode */
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.1 0 0);
+  --secondary-foreground: oklch(0.9 0 0);
+  --muted: oklch(0.12 0 0);
+  --muted-foreground: oklch(0.6 0 0);
+  --accent: oklch(0.65 0.25 25); /* Red accent */
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.396 0.141 27.325);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.15 0 0);
+  --input: oklch(0.15 0 0);
+  --ring: oklch(0.7 0.15 320 / 0.3); /* Violet ring */
+  --chart-1: oklch(0.7 0.15 320); /* Violet chart color */
+  --chart-2: oklch(0.65 0.25 25); /* Red */
+  --chart-3: oklch(0.15 0 0); /* Black */
+  --chart-4: oklch(0.8 0.18 180); /* Cyan */
+  --chart-5: oklch(0.7 0.25 300); /* Magenta */
+  --sidebar: oklch(0.06 0 0);
+  --sidebar-foreground: oklch(0.95 0 0);
+  --sidebar-primary: oklch(0.7 0.15 320); /* Violet sidebar primary */
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --sidebar-accent: oklch(0.12 0 0);
+  --sidebar-accent-foreground: oklch(0.9 0 0);
+  --sidebar-border: oklch(0.15 0 0);
+  --sidebar-ring: oklch(0.7 0.15 320 / 0.3); /* Violet sidebar ring */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Updated custom animations for black holes effect */
+@keyframes blackhole-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.5;
+  }
+}
+
+@keyframes blackhole-drift {
+  0% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(30px) translateY(-20px) rotate(90deg);
+  }
+  50% {
+    transform: translateX(-15px) translateY(-40px) rotate(180deg);
+  }
+  75% {
+    transform: translateX(-35px) translateY(15px) rotate(270deg);
+  }
+  100% {
+    transform: translateX(0) translateY(0) rotate(360deg);
+  }
+}
+
+.blackhole {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    transparent 25%,
+    rgba(0, 0, 0, 0.8) 50%,
+    rgba(220, 38, 38, 0.6) 75%,
+    rgba(139, 69, 19, 0.4) 85%,
+    rgba(147, 51, 234, 0.3) 100%
+  );
+  animation: blackhole-pulse 5s ease-in-out infinite, blackhole-drift 12s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+  box-shadow: 0 0 30px rgba(220, 38, 38, 0.5), 0 0 50px rgba(147, 51, 234, 0.3), inset 0 0 25px rgba(0, 0, 0, 0.9);
+}
+
+.dark .blackhole {
+  background: radial-gradient(
+    circle,
+    transparent 25%,
+    rgba(0, 0, 0, 0.8) 50%,
+    rgba(147, 51, 234, 0.6) 75%,
+    rgba(139, 69, 19, 0.4) 85%,
+    rgba(220, 38, 38, 0.3) 100%
+  );
+  box-shadow: 0 0 30px rgba(147, 51, 234, 0.5), 0 0 50px rgba(220, 38, 38, 0.3), inset 0 0 25px rgba(0, 0, 0, 0.9);
+}
+
+.blackhole-1 {
+  width: 90px;
+  height: 90px;
+  top: 15%;
+  left: 20%;
+  animation-delay: 0s;
+}
+
+.blackhole-2 {
+  width: 130px;
+  height: 130px;
+  top: 65%;
+  right: 15%;
+  animation-delay: -3s;
+}
+
+.blackhole-3 {
+  width: 70px;
+  height: 70px;
+  top: 35%;
+  right: 8%;
+  animation-delay: -6s;
+}
+
+.blackhole-4 {
+  width: 110px;
+  height: 110px;
+  bottom: 25%;
+  left: 12%;
+  animation-delay: -9s;
+}
+
+.blackhole-5 {
+  width: 80px;
+  height: 80px;
+  top: 85%;
+  left: 65%;
+  animation-delay: -1.5s;
+}
